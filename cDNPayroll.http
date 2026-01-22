@@ -1,0 +1,6 @@
+@cDNPayroll_HostAddress = http://localhost:5169
+
+GET {{cDNPayroll_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
