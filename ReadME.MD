@@ -32,5 +32,77 @@ The solution follows **Clean Architecture**, uses **ASP.NET Core Web API with Da
 
 ## Architecture Overview
 
-The backend follows **Clean Architecture** to ensure separation of concerns, maintainability, and testability.
+The backend follows a **partial Clean Architecture approach** to ensure clear separation of concerns, maintainability, and testability, while keeping the solution **simple and practical** for the scope of this assessment.
+
+Instead of implementing every possible Clean Architecture pattern in full depth (such as CQRS with MediatR, complex domain events, or multiple abstraction layers), the architecture focuses on the **core principles** that bring the most value for a small-to-medium payroll system.
+
+### Why Partial Clean Architecture Was Chosen
+
+* The system is **relatively simple** (employee management and payroll calculation), so a fully layered and over-engineered architecture would add unnecessary complexity.
+* The goal of this assessment is to demonstrate **good design principles**, not excessive abstraction.
+* A partial implementation keeps the codebase:
+
+  * Easier to understand
+  * Faster to develop
+  * Easier to maintain and review
+
+### Applied Clean Architecture Principles
+
+The solution is structured into logical layers with **clear responsibilities**:
+
+* **Domain Layer**
+
+  * Contains core business entities and business rules
+  * Independent of frameworks and external libraries
+  * Represents the heart of the payroll system
+
+* **Application Layer**
+
+  * Contains use cases and application logic
+  * Defines interfaces for repositories and services
+  * Coordinates business rules without knowing implementation details
+
+* **Infrastructure Layer**
+
+  * Contains technical implementations such as:
+
+    * Dapper repositories
+    * SQL Server data access
+  * Depends on the Application layer abstractions
+
+* **API (Presentation) Layer**
+
+  * Exposes RESTful endpoints
+  * Handles HTTP requests, responses, and validation
+  * Communicates only with the Application layer
+
+### Design Decisions
+
+* **Dapper** is used instead of Entity Framework to:
+
+  * Keep data access lightweight and performant
+  * Provide full control over SQL queries
+* **Dependency Inversion** is applied by:
+
+  * Defining interfaces in the Application layer
+  * Implementing them in the Infrastructure layer
+* **Unit testing** focuses on:
+
+  * Domain logic
+  * Application services
+
+### Summary
+
+This partial Clean Architecture approach balances **clean design** with **practical implementation**, ensuring the system is:
+
+* Easy to test
+* Easy to extend
+* Suitable for real-world development timelines
+
+It demonstrates architectural understanding while remaining aligned with the scope and requirements of the assessment.
+
+---
+
+This architecture was intentionally kept simple to match the functional scope of the system while still following industry best practices.
+
 
