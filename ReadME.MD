@@ -106,3 +106,16 @@ It demonstrates architectural understanding while remaining aligned with the sco
 This architecture was intentionally kept simple to match the functional scope of the system while still following industry best practices.
 
 
+Implemented by: AGAESH KUMAR N SENTURVASAM
+
+---
+
+## Task 1: Backend – Database Connection Setup
+
+* Installed required MySQL database dependency.
+* Configured MySQL connection string in `appsettings.json`.
+* Created `DapperContext` to manage database configuration.
+* `DapperContext` is responsible only for creating and providing MySQL database connections.
+* Registered `DapperContext` with Dependency Injection so connections can be created when needed.
+
+---
