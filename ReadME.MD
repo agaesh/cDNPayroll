@@ -119,3 +119,18 @@ Implemented by: AGAESH KUMAR N SENTURVASAN
 * Registered `DapperContext` with Dependency Injection so connections can be created when needed.
  See Full Review Here: https://github.com/agaesh/cDNPayroll/pull/2
 ---
+
+##Task 2: Database Migration Setup (Completed)***
+
+Designed a normalized MySQL database schema based on business requirements.
+Implemented initial SQL migration scripts to:
+
+* Create core tables (Employees, Skills, EmployeeSkills) with primary keys and constraints.
+* Applied composite primary keys in junction tables to prevent duplicate relationships.
+* Enforced data integrity using foreign key constraints and cascading deletes.
+* Ensured migration scripts are idempotent where applicable (safe to re-run).
+* Organized migration scripts in a dedicated Migrations folder for versioned execution.
+
+Migration scripts are executed manually or For Production it will be handled during CI/CD pipelines
+see Full Review: https://github.com/agaesh/cDNPayroll/pull/3
+---
