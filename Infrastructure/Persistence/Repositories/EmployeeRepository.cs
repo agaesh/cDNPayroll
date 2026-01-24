@@ -1,9 +1,11 @@
 ﻿using cDNPayroll.Domain.Employee;
 using Dapper;
 using System.Collections.Generic;
+using cDNPayroll.Application.Interfaces;
+
 namespace cDNPayroll.Infrastructure.Persistence.Repositories
 {
-    public class EmployeeRepository
+    public class EmployeeRepository : IEmployeeRepository
     {
         private readonly DapperContext _dapper;
         public EmployeeRepository(DapperContext dapper)
@@ -13,7 +15,7 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
 
         // Repository methods to interact with the database would go here
 
-        private async Task<IEnumerable<Employee>> GetAllEmployees()
+        public async Task<IEnumerable<Employee>> GetAllEmployees()
         {
             using var connection = _dapper.CreateConnection();
 
@@ -22,14 +24,14 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
             return await connection.QueryAsync<Employee>(sql);
         }
 
-        private async Task<Employee?> GetEmployeeById(int id)
+        public async Task<Employee?> GetEmployeeById(int id)
         {
             using var connection = _dapper.CreateConnection();
             var sql = "SELECT * FROM Employees WHERE Id = @Id";
             return await connection.QuerySingleOrDefaultAsync<Employee>(sql, new { Id = id });
         }
 
-        private async Task<int> CreateEmployee(Employee employee)
+        public async Task<int> CreateEmployee(Employee employee)
         {
             using var connection = _dapper.CreateConnection();
             var sql = @"
@@ -39,7 +41,7 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
             var id = await connection.ExecuteScalarAsync<int>(sql, employee);
             return id;
         }
-        private async Task<int> UpdateEmployee(Employee employee)
+        public async Task<int> UpdateEmployee(Employee employee)
         {
             using var connection = _dapper.CreateConnection();
             var sql = @"
@@ -55,7 +57,7 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
                 WHERE Id = @Id";
             return await connection.ExecuteAsync(sql, employee);
         }
-        private async Task<int> DeleteEmployee(int id)
+        public async Task<int> DeleteEmployee(int id)
         {
             using var connection = _dapper.CreateConnection();
             var sql = "DELETE FROM Employees WHERE Id = @Id";
