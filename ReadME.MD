@@ -106,11 +106,11 @@ It demonstrates architectural understanding while remaining aligned with the sco
 This architecture was intentionally kept simple to match the functional scope of the system while still following industry best practices.
 
 
-Implemented by: AGAESH KUMAR N SENTURVASAM
+Implemented by: AGAESH KUMAR N SENTURVASAN
 
 ---
 
-## Task 1: Backend – Database Connection Setup
+## Task 1: Backend â€“ Database Connection Setup
 
 * Installed required MySQL database dependency.
 * Configured MySQL connection string in `appsettings.json`.
