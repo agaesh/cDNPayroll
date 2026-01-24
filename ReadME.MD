@@ -110,12 +110,12 @@ Implemented by: AGAESH KUMAR N SENTURVASAN
 
 ---
 
-## Task 1: Backend – Database Connection Setup
+## Task 1: Backend – Database Connection Setup (Completed)
 
 * Installed required MySQL database dependency.
 * Configured MySQL connection string in `appsettings.json`.
 * Created `DapperContext` to manage database configuration.
 * `DapperContext` is responsible only for creating and providing MySQL database connections.
 * Registered `DapperContext` with Dependency Injection so connections can be created when needed.
-
+ See Full Review Here: https://github.com/agaesh/cDNPayroll/pull/2
 ---
