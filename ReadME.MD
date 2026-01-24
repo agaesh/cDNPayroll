@@ -120,7 +120,7 @@ Implemented by: AGAESH KUMAR N SENTURVASAN
  See Full Review Here: https://github.com/agaesh/cDNPayroll/pull/2
 ---
 
-##Task 2: Database Migration Setup (Completed)***
+## Task 2: Database Migration Setup (Completed)
 
 Designed a normalized MySQL database schema based on business requirements.
 Implemented initial SQL migration scripts to:
