@@ -131,6 +131,11 @@ Implemented initial SQL migration scripts to:
 * Ensured migration scripts are idempotent where applicable (safe to re-run).
 * Organized migration scripts in a dedicated Migrations folder for versioned execution.
 
-Migration scripts are executed manually or For Production it will be handled during CI/CD pipelines
-see Full Review: https://github.com/agaesh/cDNPayroll/pull/3
+### Database Migrations
+
+Migration scripts can be executed manually during development.  
+For production, migrations are typically handled automatically as part of the CI/CD pipeline.
+
+See full review [here](https://github.com/agaesh/cDNPayroll/pull/3).
+
 ---
