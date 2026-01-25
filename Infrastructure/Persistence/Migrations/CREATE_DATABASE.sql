@@ -10,26 +10,29 @@ CREATE TABLE Employees (
     contact_no VARCHAR(20),
     ResidenceAddress VARCHAR(255),
     dob DATE NOT NULL,
+    WorkingDays SET('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday') 
+    NOT NULL DEFAULT 'Monday,Tuesday,Wednesday,Thursday,Friday',
+    SkillSets VARCHAR(50) NULL,
     daily_rate DECIMAL(10,2) DEFAULT 0.00
 );
 
-CREATE TABLE skills (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL UNIQUE
-);
+--CREATE TABLE skills (
+--    id INT AUTO_INCREMENT PRIMARY KEY,
+--    name VARCHAR(100) NOT NULL UNIQUE
+--);
 
-CREATE TABLE EmployeeSkills (
-    employee_id INT,
-    skill_id INT,
-    PRIMARY KEY (employee_id, skill_id),
-    FOREIGN KEY (employee_id) REFERENCES Employees(id) ON DELETE CASCADE,
-    FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE
-);
+--CREATE TABLE EmployeeSkills (
+--    employee_id INT,
+--    skill_id INT,
+--    PRIMARY KEY (employee_id, skill_id),
+--    FOREIGN KEY (employee_id) REFERENCES Employees(id) ON DELETE CASCADE,
+--    FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE
+--);
 
-CREATE Attendance (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    employee_id INT NOT NULL,
-    date DATE NOT NULL,
-    status ENUM('Present', 'Absent', 'On Leave') NOT NULL,
-    FOREIGN KEY (employee_id) REFERENCES Employees(id) ON DELETE CASCADE
-);
+--CREATE Attendance (
+--    id INT AUTO_INCREMENT PRIMARY KEY,
+--    employee_id INT NOT NULL,
+--    date DATE NOT NULL,
+--    status ENUM('Present', 'Absent', 'On Leave') NOT NULL,
+--    FOREIGN KEY (employee_id) REFERENCES Employees(id) ON DELETE CASCADE
+--);
