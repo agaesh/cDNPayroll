@@ -1,6 +1,5 @@
-﻿
-using cDNPayroll.Application.Interfaces;
-using cDNPayroll.Domain.Employee;
+﻿using cDNPayroll.Application.Interfaces;
+using cDNPayroll.Domain;
 namespace cDNPayroll.Application.Services
 {
     public class EmployeeService : IEmployeeService

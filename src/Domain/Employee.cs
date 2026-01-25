@@ -1,14 +1,13 @@
 ﻿using cDNPayroll.Application.Interfaces;
-using cDNPayroll.Infrastructure.EmployeeNoGenerator;
 using System.Text.Json.Serialization;
 
 
-namespace cDNPayroll.Domain.Employee
+namespace cDNPayroll.Domain
 {
     public class Employee
     {
         private readonly IEmployeeNoGenerator _employeeNoGenerator;
-
+         
         public Employee(IEmployeeNoGenerator employeeNoGenerator)
         {
             _employeeNoGenerator = employeeNoGenerator;

@@ -1,7 +1,7 @@
-﻿using cDNPayroll.Domain.Employee;
-using Dapper;
+﻿using Dapper;
 using System.Collections.Generic;
 using cDNPayroll.Application.Interfaces;
+using cDNPayroll.Domain;
 
 namespace cDNPayroll.Infrastructure.Persistence.Repositories
 {

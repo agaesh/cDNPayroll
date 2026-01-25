@@ -1,5 +1,5 @@
 ﻿using cDNPayroll.Application.Interfaces;
-namespace cDNPayroll.Infrastructure.EmployeeNoGenerator
+namespace cDNPayroll.Infrastructure
 {
     public class EmployeeNoGenerator : IEmployeeNoGenerator
     {
