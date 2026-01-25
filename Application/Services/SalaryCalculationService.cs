@@ -1,5 +1,6 @@
-﻿using cDNPayroll.Domain.Employee;
-using cDNPayroll.Application.Interfaces;
+﻿using cDNPayroll.Application.Interfaces;
+using cDNPayroll.Domain.Employee;
+using static cDNPayroll.Domain.Employee.Employee;
 namespace cDNPayroll.Application.Services
 {
     public class SalaryCalculationService : ISalaryCalculationService
@@ -11,7 +12,7 @@ namespace cDNPayroll.Application.Services
             for (var date = from.Date; date <= to.Date; date = date.AddDays(1))
             {
                 // working day → double pay
-                if (employee.WorkingDays.Contains(date.DayOfWeek))
+                if (employee.WorkingDays.Contains((DaysOfWeek)date.DayOfWeek))
                 {
                     total += employee.DailyRate * 2;
                 }
