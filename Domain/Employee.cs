@@ -40,5 +40,13 @@ namespace cDNPayroll.Domain.Employee
         public DateTime Dob { get; set; }
 
         public decimal DailyRate { get; set; } = 0.00m; // Default value
+        public List<DayOfWeek> WorkingDays { get; set; } = new List<DayOfWeek>
+        {
+            DayOfWeek.Monday,
+            DayOfWeek.Tuesday,
+            DayOfWeek.Wednesday,
+            DayOfWeek.Thursday,
+            DayOfWeek.Friday
+        }; // Default working days
     }
 }
