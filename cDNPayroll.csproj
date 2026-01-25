@@ -4,10 +4,18 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-	  <Version>1.1.1</Version>
-	  <FileVersion>1.1.1.0</FileVersion>
-	  <AssemblyVersion>1.1.0.0</AssemblyVersion>
+	  <Version>1.2.1</Version>
+	  <FileVersion>1.2.1.0</FileVersion>
+	  <AssemblyVersion>1.2.0.0</AssemblyVersion>
   </PropertyGroup>
+	
+  <ItemGroup>
+    <Compile Remove="Application\EmployeeService.cs" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <None Include="Application\Services\EmployeeService.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.66" />
