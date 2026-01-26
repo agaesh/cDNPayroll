@@ -31,5 +31,10 @@ namespace cDNPayroll.Application.Services
         {
             return await _employeeRepository.DeleteEmployee(id);
         }
+
+        public async Task <IEnumerable<Employee?>> GetEmployeeBySearchAsync(string? search, int page, int pageSize)
+        {
+            return await _employeeRepository.GetEmployeesBySearchAsync(search, page, pageSize);
+        }
     }
 }

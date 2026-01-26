@@ -1,7 +1,6 @@
-﻿using Dapper;
-using System.Collections.Generic;
-using cDNPayroll.Application.Interfaces;
+﻿using cDNPayroll.Application.Interfaces;
 using cDNPayroll.Domain;
+using Dapper;
 
 namespace cDNPayroll.Infrastructure.Persistence.Repositories
 {
@@ -62,6 +61,39 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
             using var connection = _dapper.CreateConnection();
             var sql = "DELETE FROM Employees WHERE Id = @Id";
             return await connection.ExecuteAsync(sql, new { Id = id });
+        }
+        public async Task<IEnumerable<Employee>> GetEmployeesBySearchAsync(string? search, int page, int pageSize)
+        {
+            using var connection = _dapper.CreateConnection();
+
+            // Base SQL
+            string sql = "SELECT * FROM Employees";
+
+            // Dapper parameters
+            var parameters = new DynamicParameters();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                sql += @"
+                WHERE firstname LIKE @Query
+                   OR lastname LIKE @Query
+                   OR national_id LIKE @Query
+                   OR contact_no LIKE @Query
+                   OR ResidenceAddress LIKE @Query
+                   OR SkillSets LIKE @Query
+            ";
+                parameters.Add("Query", $"%{search}%");
+            }
+
+            // Add ORDER BY + pagination (LIMIT for MySQL)
+            sql += " ORDER BY id LIMIT @Offset, @PageSize";
+            parameters.Add("Offset", (page - 1) * pageSize);
+            parameters.Add("PageSize", pageSize);
+
+            // Execute query using Dapper
+            var employees = await connection.QueryAsync<Employee>(sql, parameters);
+
+            return employees;
         }
     }
 }

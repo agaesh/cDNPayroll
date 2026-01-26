@@ -16,11 +16,12 @@ namespace cDNPayroll.Api.Controllers
         }
         // GET: api/Employee
         [HttpGet]
-        public async Task<IActionResult> GetAllEmployees()
+        public async Task<IActionResult> GetAllEmployees([FromQuery] string? search, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
-            var employees = await _employeeService.GetAllEmployeesAsync();
+            var employees = await _employeeService.GetEmployeeBySearchAsync(search ?? string.Empty, page, pageSize);
             return Ok(employees);
         }
+
         // GET: api/Employee/{id}
         [HttpGet("{id}")]
         public async Task<IActionResult> GetEmployeeById(int id)
@@ -59,7 +60,7 @@ namespace cDNPayroll.Api.Controllers
             await _employeeService.UpdateEmployeeAsync(employee);
             return NoContent();
         }
-
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteEmployee(int id)
         {
             var existingEmployee = await _employeeService.GetEmployeeByIdAsync(id);
