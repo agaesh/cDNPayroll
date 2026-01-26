@@ -1,4 +1,4 @@
-﻿using cDNPayroll.Domain.Employee;
+﻿using cDNPayroll.Domain;
 
 namespace cDNPayroll.Application.Interfaces
 {

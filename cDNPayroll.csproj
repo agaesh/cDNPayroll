@@ -10,11 +10,11 @@
   </PropertyGroup>
 	
   <ItemGroup>
-    <Compile Remove="Application\EmployeeService.cs" />
+    <Compile Remove="src\Application\EmployeeService.cs" />
   </ItemGroup>
 	
   <ItemGroup>
-    <None Include="Application\Services\EmployeeService.cs" />
+    <None Include="src\Application\Services\EmployeeService.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Infrastructure\Persistence\Migrations\CREATE_DATABASE.sql">
+    <None Update="src\Infrastructure\Persistence\Migrations\CREATE_DATABASE.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
