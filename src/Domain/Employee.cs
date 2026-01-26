@@ -13,17 +13,7 @@ namespace cDNPayroll.Domain
             _employeeNoGenerator = employeeNoGenerator;
         }
         // Enum for days of the week
-        public enum DaysOfWeek
-        {
-            Sunday = 0,
-            Monday = 1,
-            Tuesday = 2,
-            Wednesday = 3,
-            Thursday = 4,
-            Friday = 5,
-            Saturday = 6
-        }
-
+       
         public int Id { get; set; } // Primary key
 
         private string __employeeNo{ get; set; } = null!; // Generated, unique'
@@ -51,7 +41,7 @@ namespace cDNPayroll.Domain
         public DateTime Dob { get; set; }
 
         [JsonConverter(typeof(JsonStringEnumConverter))]
-        public List<DaysOfWeek> WorkingDays { get; set; } = new List<DaysOfWeek>();
+        public List<DayOfWeek> WorkingDays { get; set; } = new List<DayOfWeek>();
 
         public List<String> SkillSets { get; set; } = new List<String>();
         public decimal DailyRate { get; set; } = 0.00m; // Default value
