@@ -1,16 +1,21 @@
-# React + Vite
+﻿# Frontend - Project Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This directory contains the frontend code for the project. The frontend is built using **React** and styled with **CSS** and **Flex/Grid layouts**. It interacts with the backend API to manage data and provide a seamless user experience.
 
-Currently, two official plugins are available:
+## Recent Updates / Tasks Completed
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Implemented responsive **header layout** with a title, subtitle, and action button aligned using Flexbox.
+- Added **primary buttons** with light green background, readable white text, and glow effect for better UI.
+- Completed **mobile-first styling** adjustments with media queries for screens under 1024px width.
+- Created **custom React components** with reusable styles.
+- Fixed **React state handling and error logging** issues for better debugging.
+- Improved overall **UI consistency and readability** across pages.
 
-## React Compiler
+## Project Setup
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+```bash
+# Install dependencies
+npm install
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Start development server
+npm start
