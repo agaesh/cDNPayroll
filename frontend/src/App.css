@@ -2,4 +2,58 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
+  box-sizing:border-box;
 }
+
+.header h2 {
+    margin: 0;
+    padding: 0;
+    font-weight: bolder;
+}
+
+.header .title {
+    display: block; /* ensures it acts like a block container */
+    margin: 0;
+    padding: 0;
+}
+.header .title p {
+    font-size: 10px;
+}
+.btn-primary {
+    padding: 7px 12px;
+    background-color: #32CD32;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    font-size: 16px;
+}
+
+.click-effect:active {
+    transform: scale(0.96);
+    transition: transform 0.12s cubic-bezier(.4,0,.2,1);
+}
+
+
+
+
+/* Apply flex layout only when screen is wider than 600px */
+@media (min-width: 600px) {
+    .header {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+        width: 100%;
+    }
+
+    .btn-primary{
+        width:fit-content;
+        font-size:12px;
+    }
+    
+}
+
+
