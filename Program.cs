@@ -1,8 +1,8 @@
+using cDNPayroll.Application.Services;
 using cDNPayroll.Application.Interfaces;
+using cDNPayroll.Infrastructure;
 using cDNPayroll.Infrastructure.Persistence;
 using cDNPayroll.Infrastructure.Persistence.Repositories;
-using cDNPayroll.Infrastructure.EmployeeNoGenerator;
-using cDNPayroll.Application.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
