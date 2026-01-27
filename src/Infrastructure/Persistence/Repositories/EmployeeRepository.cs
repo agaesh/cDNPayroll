@@ -34,8 +34,8 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
         {
             using var connection = _dapper.CreateConnection();
             var sql = @"
-                INSERT INTO Employees (employee_no, firstname, lastname, national_id, contact_no, ResidenceAddress, dob, daily_rate)
-                VALUES (@EmployeeNo, @FirstName, @LastName, @NationalId, @ContactNo, @ResidenceAddress, @Dob, @DailyRate);
+                INSERT INTO Employees (employee_no, firstname, lastname, national_id, contact_no, ResidenceAddress, dob, WorkingDays, SkillSets, daily_rate)
+                VALUES (@EmployeeNo, @FirstName, @LastName, @NationalId, @ContactNo, @ResidenceAddress, @Dob, @WorkingDays, @SkillSets, @DailyRate);
                 SELECT LAST_INSERT_ID();";
             var id = await connection.ExecuteScalarAsync<int>(sql, employee);
             return id;
@@ -52,6 +52,8 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
                     contact_no = @ContactNo,
                     ResidenceAddress = @ResidenceAddress,
                     dob = @Dob,
+                    WorkingDays = @WorkingDays,
+                    SkillSets = @SkillSetsJson,
                     daily_rate = @DailyRate
                 WHERE Id = @Id";
             return await connection.ExecuteAsync(sql, employee);
@@ -67,7 +69,8 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
             using var connection = _dapper.CreateConnection();
 
             // Base SQL
-            string sql = "SELECT * FROM Employees";
+            string sql = "SELECT id, FirstName, LastName, employee_no EmployeeNo,national_id NationalId, contact_no ContactNo, ResidenceAddress,dob, WorkingDays, SkillSets, daily_rate DailyRate" +
+                " FROM Employees";
 
             // Dapper parameters
             var parameters = new DynamicParameters();

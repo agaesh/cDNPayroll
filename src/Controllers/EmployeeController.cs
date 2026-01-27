@@ -41,6 +41,7 @@ namespace cDNPayroll.Api.Controllers
             {
                 return BadRequest();
             }
+            employee.SkillList = employee.SkillSets.Split(',', StringSplitOptions.TrimEntries).ToList();
             var createdEmployeeId = await _employeeService.CreateEmployeeAsync(employee);
             return CreatedAtAction(nameof(GetEmployeeById), new { id = createdEmployeeId }, employee);
         }

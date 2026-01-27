@@ -11,7 +11,8 @@ namespace cDNPayroll.Application.Services
             for (var date = from.Date; date <= to.Date; date = date.AddDays(1))
             {
                 // working day → double pay
-                if (employee.WorkingDays.Contains((DayOfWeek)date.DayOfWeek))
+
+                if ((int)date.DayOfWeek >= 1 && (int)date.DayOfWeek <= employee.WorkingDays)
                 {
                     total += employee.DailyRate * 2;
                 }

@@ -1,21 +1,20 @@
 ﻿CREATE DATABASE IF NOT EXISTS `my_database` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `my_database`;
+USE `cdnpayroll`;
 
 CREATE TABLE Employees (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    employee_no VARCHAR(50) NOT NULL UNIQUE, -- Generated field
+    employee_no VARCHAR(50) NOT NULL UNIQUE,
     firstname VARCHAR(50) NOT NULL,
     lastname VARCHAR(50) NOT NULL,
     national_id VARCHAR(20) NOT NULL UNIQUE,
     contact_no VARCHAR(20),
     ResidenceAddress VARCHAR(255),
     dob DATE NOT NULL,
-    WorkingDays SET('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday') 
-    NOT NULL DEFAULT 'Monday,Tuesday,Wednesday,Thursday,Friday',
-    SkillSets VARCHAR(50) NULL,
-    daily_rate DECIMAL(10,2) DEFAULT 0.00
+    WorkingDays TINYINT NOT NULL DEFAULT 5,
+    SkillSets JSON,
+    daily_rate DECIMAL(10,2) DEFAULT 0.00,
+    CHECK (WorkingDays BETWEEN 1 AND 7)
 );
-
 --CREATE TABLE skills (
 --    id INT AUTO_INCREMENT PRIMARY KEY,
 --    name VARCHAR(100) NOT NULL UNIQUE
