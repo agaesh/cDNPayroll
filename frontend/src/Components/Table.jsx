@@ -2,6 +2,7 @@
 import '../css/Table.css';   // ✅ Correct import
 import { BiCalculator, BiPencil, BiTrash, BiArchiveIn, BiArchiveOut } from 'react-icons/bi';
 import RenderWorkingDays from "../Components/RenderWorkingDay";
+import JsonSkillRenderer from "./JsonSkillRenderer";
 
 const Table = ({ data, handleDelete}) => {
     if (!data || data.length === 0) {
@@ -50,7 +51,7 @@ const Table = ({ data, handleDelete}) => {
                             {/* Column 3: Skills + Rate */}
                             <td>
                                 <div className="skill-box-container">
-                                    <span className="skill-badge">{row.SkillSets}</span>
+                                    <JsonSkillRenderer skillData={row.SkillSets} />
                                 </div>
                                 <div className="rate-sub">${row.dailyRate} / Day</div>
                             </td>
