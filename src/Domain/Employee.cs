@@ -1,38 +1,16 @@
-﻿using cDNPayroll.Application.Interfaces;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
-
 
 namespace cDNPayroll.Domain
 {
     public class Employee
     {
-        private readonly IEmployeeNoGenerator _employeeNoGenerator;
-         
-        public Employee(IEmployeeNoGenerator employeeNoGenerator)
-        {
-            _employeeNoGenerator = employeeNoGenerator;
-        }
-        // Enum for days of the week
-       
-        public int Id { get; set; } // Primary key
+        // Primary key
+        public int Id { get; set; }
 
-        private string __employeeNo{ get; set; } = null!; // Generated, unique'
-        private string _firstName = null!;
-        public string FirstName
-        {
-            get => _firstName;
-            set
-            {
-                _firstName = value;
-                // Run generator only if EmployeeNo is not already set
-                if (string.IsNullOrEmpty(__employeeNo))
-                {
-                    __employeeNo = _employeeNoGenerator.Generate(_firstName);
-                }
-            }
-        }
-        public string EmployeeNo => __employeeNo;
+        public string EmployeeNo { get; set; } = null!;
 
+        public string FirstName { get; set; } = null!;
         public string LastName { get; set; } = null!;
         public string NationalId { get; set; } = null!; // Unique
 
@@ -40,10 +18,17 @@ namespace cDNPayroll.Domain
         public string? ResidenceAddress { get; set; } // Optional
         public DateTime Dob { get; set; }
 
-        [JsonConverter(typeof(JsonStringEnumConverter))]
-        public List<DayOfWeek> WorkingDays { get; set; } = new List<DayOfWeek>();
+        public int WorkingDays { get; set; }
 
-        public List<String> SkillSets { get; set; } = new List<String>();
+        public string SkillSets { get; set; } = "[]"; // DB column (JSON)
+
+        [JsonIgnore]
+        public List<string> SkillList
+        {
+            set => SkillSets = JsonSerializer.Serialize(value);
+        }
         public decimal DailyRate { get; set; } = 0.00m; // Default value
+
+        public Employee() { }
     }
 }
