@@ -28,10 +28,6 @@ The solution follows **Clean Architecture**, uses **ASP.NET Core Web API with Da
 
 ---
 
-Sure, Agaesh! Let’s break down **Domain-Driven Design (DDD) architecture** in a clear and simple way.
-
----
-
 ## Domain-Driven Design (DDD) Overview
 
 **DDD** is an approach to software design that focuses on **the core business domain** and its logic. The idea is to build your system around **real-world concepts** and rules, rather than technical concerns like databases or frameworks.
@@ -126,12 +122,6 @@ From your PRs, the frontend now includes:
 1. **Employee Listing**
 
    * Displays all employees in a table (#19).
-   * Supports **WorkingDays enum** and **SkillSets** (#12).
-
-2. **Pagination and Wildcard Search**
-
-   * Allows searching employees by any keyword.
-   * Paginated results for better performance (#15).
 
 3. **React Project Initialization**
 
@@ -144,11 +134,9 @@ From your PRs, the frontend now includes:
    * Skill sets shown in a separate column (#12).
 
 5. **Employee CRUD Flow (UI only)**
-
    * Create Employee pop-up handled (#19).
    * Delete employee functionality integrated with backend (#19).
 
----
 
 ## **How to Run Locally**
 
