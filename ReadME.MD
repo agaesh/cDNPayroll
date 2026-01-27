@@ -19,91 +19,74 @@ The solution follows **Clean Architecture**, uses **ASP.NET Core Web API with Da
 - SQL Server (Relational Database)
 - RESTful API
 - xUnit (Unit Testing)
-- Swagger / OpenAPI
 
 ### Frontend
 - ReactJS
 - React Router
-- Protected Routes
 - Axios (REST API calls)
 - HTML5 / CSS3
 
 ---
 
-## Architecture Overview
-
-The backend follows a **partial Clean Architecture approach** to ensure clear separation of concerns, maintainability, and testability, while keeping the solution **simple and practical** for the scope of this assessment.
-
-Instead of implementing every possible Clean Architecture pattern in full depth (such as CQRS with MediatR, complex domain events, or multiple abstraction layers), the architecture focuses on the **core principles** that bring the most value for a small-to-medium payroll system.
-
-### Why Partial Clean Architecture Was Chosen
-
-* The system is **relatively simple** (employee management and payroll calculation), so a fully layered and over-engineered architecture would add unnecessary complexity.
-* The goal of this assessment is to demonstrate **good design principles**, not excessive abstraction.
-* A partial implementation keeps the codebase:
-
-  * Easier to understand
-  * Faster to develop
-  * Easier to maintain and review
-
-### Applied Clean Architecture Principles
-
-The solution is structured into logical layers with **clear responsibilities**:
-
-* **Domain Layer**
-
-  * Contains core business entities and business rules
-  * Independent of frameworks and external libraries
-  * Represents the heart of the payroll system
-
-* **Application Layer**
-
-  * Contains use cases and application logic
-  * Defines interfaces for repositories and services
-  * Coordinates business rules without knowing implementation details
-
-* **Infrastructure Layer**
-
-  * Contains technical implementations such as:
-
-    * Dapper repositories
-    * SQL Server data access
-  * Depends on the Application layer abstractions
-
-* **API (Presentation) Layer**
-
-  * Exposes RESTful endpoints
-  * Handles HTTP requests, responses, and validation
-  * Communicates only with the Application layer
-
-### Design Decisions
-
-* **Dapper** is used instead of Entity Framework to:
-
-  * Keep data access lightweight and performant
-  * Provide full control over SQL queries
-* **Dependency Inversion** is applied by:
-
-  * Defining interfaces in the Application layer
-  * Implementing them in the Infrastructure layer
-* **Unit testing** focuses on:
-
-  * Domain logic
-  * Application services
-
-### Summary
-
-This partial Clean Architecture approach balances **clean design** with **practical implementation**, ensuring the system is:
-
-* Easy to test
-* Easy to extend
-* Suitable for real-world development timelines
-
-It demonstrates architectural understanding while remaining aligned with the scope and requirements of the assessment.
+Sure, Agaesh! Let’s break down **Domain-Driven Design (DDD) architecture** in a clear and simple way.
 
 ---
 
-This architecture was intentionally kept simple to match the functional scope of the system while still following industry best practices.
+## Domain-Driven Design (DDD) Overview
+
+**DDD** is an approach to software design that focuses on **the core business domain** and its logic. The idea is to build your system around **real-world concepts** and rules, rather than technical concerns like databases or frameworks.
+
+### Core Principles
+
+1. **Focus on the Domain**
+
+   * The “domain” is the business problem your software solves (e.g., payroll, e-commerce, banking).
+   * Developers and domain experts collaborate to model the domain correctly.
+
+2. **Ubiquitous Language**
+
+   * Use the same language for both code and discussions with stakeholders.
+   * Example: If the business talks about “Employee,” your code also uses `Employee` as a class/entity.
+
+3. **Entities and Value Objects**
+
+   * **Entities** – Objects with identity that persists over time (e.g., `Employee`, `Order`).
+   * **Value Objects** – Immutable objects defined by their attributes (e.g., `Money`, `Address`).
+
+4. **Aggregates**
+
+   * Group related entities and value objects under a single root (Aggregate Root).
+   * Example: `Order` might be the root, and `OrderLine` items belong to it.
+
+5. **Repositories**
+
+   * Provide methods to access and persist aggregates without exposing database details.
+   * Example: `EmployeeRepository` can `GetById` or `Save` an employee.
+
+6. **Domain Services**
+
+   * Operations that don’t belong to a single entity but involve domain logic.
+   * Example: `PayrollCalculationService` that calculates salary.
+
+7. **Bounded Contexts**
+
+   * Divide the system into distinct areas with their own models and rules.
+   * Example: Payroll and HR might be separate bounded contexts.
+
+---
+
+### DDD Architecture Layers
+
+A typical DDD system is layered:
+
+1. **Domain Layer** – Entities, value objects, aggregates, domain services, business rules.
+2. **Application Layer** – Use cases that orchestrate domain logic, without containing business rules themselves.
+3. **Infrastructure Layer** – Data access, messaging, external systems. Implements repositories.
+4. **Presentation/API Layer** – Interfaces for users or other systems, like REST APIs or UIs.
+
+---
+
+✅ **In short:** DDD makes your software **reflect the real business**, keeps business logic at the center, and separates technical details into layers.
 
 
 Implemented by: AGAESH KUMAR N SENTURVASAN
@@ -131,3 +114,79 @@ Dependency Injection for all services and repositories.
 
 API versioning and robust error handling.
 
+
+Got it, Agaesh! Based on your PR history for **cDNPayroll**, here’s a clear summary of the **frontend features** and instructions to run the app locally.
+
+---
+
+## **Frontend Features**
+
+From your PRs, the frontend now includes:
+
+1. **Employee Listing**
+
+   * Displays all employees in a table (#19).
+   * Supports **WorkingDays enum** and **SkillSets** (#12).
+
+2. **Pagination and Wildcard Search**
+
+   * Allows searching employees by any keyword.
+   * Paginated results for better performance (#15).
+
+3. **React Project Initialization**
+
+   * Includes **ErrorBoundary** for handling frontend errors (#16).
+
+4. **Interactive UI Components**
+
+   * Employee table with concatenated first name + last name.
+   * Contact & Address displayed neatly.
+   * Skill sets shown in a separate column (#12).
+
+5. **Employee CRUD Flow (UI only)**
+
+   * Create Employee pop-up handled (#19).
+   * Delete employee functionality integrated with backend (#19).
+
+---
+
+## **How to Run Locally**
+
+### **Frontend (React)**
+
+1. Open a terminal in the **frontend project folder** (React project root).
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+4. Open your browser at `http://localhost:5173` (or the URL shown in the terminal).
+
+---
+
+### **Backend (ASP.NET)**
+
+1. Open a terminal in the **backend project folder** (where your `.csproj` is).
+2. Build the project:
+
+```bash
+dotnet build
+```
+
+3. Run the API:
+
+```bash
+dotnet run
+```
+
+
+4. Make sure the **frontend API URL** matches your backend URL in `.env` or API calls.
+
+---
