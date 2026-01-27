@@ -33,6 +33,10 @@ namespace cDNPayroll.Infrastructure.Persistence.Repositories
         public async Task<int> CreateEmployee(Employee employee)
         {
             using var connection = _dapper.CreateConnection();
+
+            EmployeeNoGenerator generator = new EmployeeNoGenerator();
+            employee.EmployeeNo = generator.Generate(employee.FirstName);
+
             var sql = @"
                 INSERT INTO Employees (employee_no, firstname, lastname, national_id, contact_no, ResidenceAddress, dob, WorkingDays, SkillSets, daily_rate)
                 VALUES (@EmployeeNo, @FirstName, @LastName, @NationalId, @ContactNo, @ResidenceAddress, @Dob, @WorkingDays, @SkillSets, @DailyRate);
