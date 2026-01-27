@@ -1,4 +1,4 @@
-using cDNPayroll.Application.Services;
+﻿using cDNPayroll.Application.Services;
 using cDNPayroll.Application.Interfaces;
 using cDNPayroll.Infrastructure;
 using cDNPayroll.Infrastructure.Persistence;
@@ -18,15 +18,12 @@ builder.Services.AddScoped<DapperContext>();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowFrontEnd", policy =>
+    options.AddDefaultPolicy(policy =>
     {
-        if (builder.Environment.IsDevelopment())
-        {
-            // Allow local dev frontend during development
-            policy.WithOrigins("http://localhost:5173")
-                  .AllowAnyHeader()
-                  .AllowAnyMethod();
-        }
+        policy.WithOrigins("http://localhost:5173") // React dev server
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials(); // required if using cookies/session
     });
 });
 
@@ -39,6 +36,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors(); // ✅ Apply CORS here
 
 app.UseAuthorization();
 
