@@ -110,32 +110,24 @@ Implemented by: AGAESH KUMAR N SENTURVASAN
 
 ---
 
-## Task 1: Backend – Database Connection Setup (Completed)
+Features
+Backend
 
-* Installed required MySQL database dependency.
-* Configured MySQL connection string in `appsettings.json`.
-* Created `DapperContext` to manage database configuration.
-* `DapperContext` is responsible only for creating and providing MySQL database connections.
-* Registered `DapperContext` with Dependency Injection so connections can be created when needed.
- See Full Review Here: https://github.com/agaesh/cDNPayroll/pull/2
----
+Employee CRUD operations using Dapper.
 
-## Task 2: Database Migration Setup (Completed)
+Employee Number Generator for automatic ID assignment.
 
-Designed a normalized MySQL database schema based on business requirements.
-Implemented initial SQL migration scripts to:
+WorkingDays Enum and SkillSets support in Employee DTOs.
 
-* Create core tables (Employees, Skills, EmployeeSkills) with primary keys and constraints.
-* Applied composite primary keys in junction tables to prevent duplicate relationships.
-* Enforced data integrity using foreign key constraints and cascading deletes.
-* Ensured migration scripts are idempotent where applicable (safe to re-run).
-* Organized migration scripts in a dedicated Migrations folder for versioned execution.
+Salary calculation service with a dedicated interface.
 
-### Database Migrations
+Pagination and wildcard search in employee listings.
 
-Migration scripts can be executed manually during development.  
-For production, migrations are typically handled automatically as part of the CI/CD pipeline.
+Fully refactored domain and database schema.
 
-See full review [here](https://github.com/agaesh/cDNPayroll/pull/3).
+CORS enabled for development environments.
 
----
+Dependency Injection for all services and repositories.
+
+API versioning and robust error handling.
+
