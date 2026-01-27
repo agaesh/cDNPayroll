@@ -1,0 +1,135 @@
+﻿/* Table.css */
+
+/* General table styling */
+.premium-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #2f2f2f; /* dark gray background */
+    color: #e0e0e0; /* light text */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.premium-table thead {
+    background-color: #3a3a3a;
+}
+
+.premium-table th {
+    padding: 12px 20px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #4ade80; /* subtle light green underline */
+}
+
+.premium-table td {
+    padding: 12px 20px;
+    vertical-align: top;
+}
+
+/* Row striping */
+.premium-table tr:nth-child(even) {
+    background-color: #2f2f2f;
+}
+
+.premium-table tr:nth-child(odd) {
+    background-color: #343434;
+}
+
+/* Name + Employee ID stacked */
+.emp-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.emp-id-sub {
+    font-size: 0.85rem;
+    color: #aaa;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Contact + Address stacked */
+.contact-info {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+}
+
+.address-sub {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 4px;
+}
+
+/* Skills + Rate stacked */
+.skill-box-container {
+    margin-bottom: 6px;
+}
+
+.skill-badge {
+    background: #4ade80;
+    color: #1f1f1f;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.rate-sub {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* Working days stacked */
+/*.schedule-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.schedule-flex span {
+    background: #555;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #ddd;
+}*/
+
+/* Actions column */
+.text-center {
+    text-align: center;
+}
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.icon {
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.7;
+}
+
+    .icon:hover {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+.edit {
+    color: #3b82f6;
+}
+
+.delete {
+    color: #ef4444;
+}
+
+.archive {
+    color: #f59e0b;
+}
+
+.unarchive {
+    color: #10b981;
+}
+
+
