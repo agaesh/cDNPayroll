@@ -39,7 +39,7 @@ const Table = ({ data, handleDelete}) => {
                                 <div className="emp-name">
                                     {row.firstName} {row.lastName}
                                 </div>
-                                <span className="emp-id-sub">ID: {row.employee_no}</span>
+                                <span className="emp-id-sub">ID: {row.employeeNo}</span>
                             </td>
 
                             {/* Column 2: Contact + Address */}
@@ -59,9 +59,7 @@ const Table = ({ data, handleDelete}) => {
                             {/* Column 4: Working Days */}
                             <td>
                                 <div className="schedule-flex">
-
-                                    {RenderWorkingDays(5)}
-
+                                    {RenderWorkingDays( row.workingDays)}
                                 </div>
                             </td>
 
