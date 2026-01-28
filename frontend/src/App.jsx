@@ -45,23 +45,22 @@ function App() {
 
 
     const handleDelete = async (id) => {
-        try {
-            const confirmed = window.confirm("Are you sure you want to delete this employee?");
-            if (!confirmed) return;
+    const confirmed = window.confirm("Are you sure you want to delete this employee?");
+    if (!confirmed) return;
 
-            axios.delete(`https://localhost:5169/api/Employee/${id}`, {
-                method: "DELETE"
-            });
+    try {
+        const response = await axios.delete(`http://localhost:5169/api/Employee/${id}`);
+        
+        // update UI only after DB success
+        setEmployee(prev => prev.filter(emp => emp.id !== id));
 
-            // update UI only after DB success
-            setEmployee(prev =>
-                prev.filter(emp => emp.id !== id)
-            );
-        } catch (err) {
-            console.error("Delete failed", err);
-            alert("Failed to delete employee");
-        }
-    };
+        console.log("Delete response:", response);
+    } catch (err) {
+        console.error("Delete failed", err);
+        alert("Failed to delete employee");
+    }
+};
+
 
     const HandleCreate = async (e) => {
         e.preventDefault(); // stop page reload
